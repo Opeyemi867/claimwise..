@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartClaims AI - Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container chat-container">
+    <!-- HEADER -->
+    <header class="app-header">
+      <h1>SmartClaims <span>AI</span></h1>
+      <a href="index.html" class="back-btn">← Back</a>
+    </header>
+
+    <!-- CHAT AREA -->
+    <main class="chat-main" id="chatMain">
+      <!-- AI and user messages appear here -->
+    </main>
+
+    <!-- INPUT AREA -->
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Type your answer here..." />
+      <button id="sendBtn">Send</button>
+    </div>
+
+    <!-- FILE UPLOAD -->
+    <!-- <div class="file-upload">
+      <label for="fileInput">Upload Documents (PDF, JPG, PNG):</label>
+      <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.png"/>
+      <div id="filePreview" class="file-preview"></div>
+    </div> -->
+    <!-- FILE UPLOAD -->
+<div class="file-upload">
+  <label for="fileInput" class="upload-btn">＋</label>
+  <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.png"/>
+  <div id="filePreview" class="file-preview"></div>
+</div>
+
+
+    <!-- NEXT PAGE BUTTON -->
+    <a href="result.html" id="goResult" class="start-btn">See Claim Result</a>
+  </div>
+
+  <script src="chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Assessment Result | ClaimWise</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* Visual probability bar */
+    .probability-bar {
+      width: 100%;
+      background: #eee;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 10px 0 20px 0;
+      height: 25px;
+    }
+
+    .probability-fill {
+      height: 100%;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      line-height: 25px;
+      transition: width 1s ease;
+    }
+
+    .status-accepted { background: #4caf50; }
+    .status-high-risk { background: #ff9800; }
+    .status-not-eligible { background: #f44336; }
+
+    .result-card { padding: 20px; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    .next-steps { margin-top: 20px; }
+    .next-steps ul { list-style-type: disc; margin-left: 20px; }
+    .actions a { display: inline-block; margin-right: 10px; padding: 10px 15px; text-decoration: none; border-radius: 5px; }
+    .btn { background: #4caf50; color: white; }
+    .btn-secondary { background: #aaa; color: white; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <h1 class="logo">ClaimWise</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Claim Assessment Result</h2>
+
+    <div id="resultCard" class="result-card">
+      <h3 id="statusText"></h3>
+      <p id="reasonText"></p>
+      <div class="probability-bar">
+        <div id="probabilityFill" class="probability-fill">0%</div>
+      </div>
+    </div>
+
+    <div class="next-steps">
+      <h4>Recommended Next Steps</h4>
+      <ul id="nextSteps"></ul>
+    </div>
+
+    <div class="actions">
+      <a href="assess.html" class="btn">Run Another Assessment</a>
+      <a href="index.html" class="btn-secondary">Back to Home</a>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    // Animate the probability bar on result page
+    const probabilityFill = document.getElementById("probabilityFill");
+    const result = JSON.parse(localStorage.getItem("claimResult"));
+    if (result && probabilityFill) {
+      const percent = result.probability || 0;
+      probabilityFill.style.width = "0%";
+
+      // Set color based on status
+      if (result.status === "Accepted") probabilityFill.classList.add("status-accepted");
+      else if (result.status === "High Rejection Risk") probabilityFill.classList.add("status-high-risk");
+      else probabilityFill.classList.add("status-not-eligible");
+
+      // Animate width
+      setTimeout(() => {
+        probabilityFill.style.width = percent + "%";
+        probabilityFill.textContent = percent + "%";
+      }, 300); // small delay for effect
+    }
+  </script>
+</body>
+</html>
